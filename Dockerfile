@@ -23,7 +23,7 @@ FROM debian:bookworm-slim
 
 ARG TARGET=x86_64-unknown-linux-gnu
 # Client major version must be >= the server's one.
-ARG PG_MAJOR=18
+ARG PG_MAJOR=19
 ENV RUST_BACKTRACE=full
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=Etc/UTC

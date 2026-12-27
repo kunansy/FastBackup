@@ -1,4 +1,4 @@
-//! Needs PostgreSQL 18 and its client binaries in PATH.
+//! Needs a PostgreSQL 18 or 19 server and client 19 binaries in PATH.
 //! Run: `PG_TEST_HOST=... cargo test -p backup-pg -- --ignored`.
 //! The user must be able to create databases.
 
@@ -68,7 +68,7 @@ ALTER TYPE materialtypesenum ADD VALUE 'course';
 ";
 
 #[tokio::test]
-#[ignore = "requires PostgreSQL 18 server and client binaries"]
+#[ignore = "requires PostgreSQL 18 or 19 server and client 19 binaries"]
 async fn test_dump_and_restore_roundtrip() {
     let pg = fresh_db("backup_test_roundtrip").await;
     pg.ping().await.expect("database is reachable");
@@ -116,7 +116,7 @@ async fn test_dump_and_restore_roundtrip() {
 }
 
 #[tokio::test]
-#[ignore = "requires PostgreSQL 18 server and client binaries"]
+#[ignore = "requires PostgreSQL 18 or 19 server and client 19 binaries"]
 async fn test_restore_of_broken_file_keeps_database_intact() {
     let pg = fresh_db("backup_test_broken").await;
     pg.query(SCHEMA).await.expect("schema created");
@@ -132,7 +132,7 @@ async fn test_restore_of_broken_file_keeps_database_intact() {
 }
 
 #[tokio::test]
-#[ignore = "requires PostgreSQL 18 server and client binaries"]
+#[ignore = "requires PostgreSQL 18 or 19 server and client 19 binaries"]
 async fn test_restore_into_empty_database() {
     let source = fresh_db("backup_test_source").await;
     source.query(SCHEMA).await.expect("schema created");
@@ -185,7 +185,7 @@ async fn fingerprint(pg: &PgTools) -> String {
 /// Dump a real database and restore it twice: into an empty database and over
 /// a modified copy. Set `PG_TEST_SOURCE_DB` to the database to copy.
 #[tokio::test]
-#[ignore = "requires PostgreSQL 18 server and client binaries"]
+#[ignore = "requires PostgreSQL 18 or 19 server and client 19 binaries"]
 async fn test_real_database_roundtrip() {
     let Ok(source_name) = std::env::var("PG_TEST_SOURCE_DB") else {
         eprintln!("PG_TEST_SOURCE_DB is not set, skipping");

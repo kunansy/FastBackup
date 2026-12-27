@@ -891,9 +891,9 @@ pub(crate) mod tests {
         assert_eq!(kept, ["up250", "b249"]);
     }
 
-    /// Real pg tools, in-memory storage. Needs PostgreSQL 18, see backup-pg tests.
+    /// Real pg tools, in-memory storage. Needs PostgreSQL, see backup-pg tests.
     #[tokio::test]
-    #[ignore = "requires PostgreSQL 18 server and client binaries"]
+    #[ignore = "requires PostgreSQL 18 or 19 server and client 19 binaries"]
     async fn test_backup_and_restore_with_postgres() {
         use backup_core::{DbTarget, Secret};
         use backup_pg::{PgTools, TokioCommandRunner, ZstdLevel};

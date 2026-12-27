@@ -9,9 +9,14 @@ on:
 jobs:
   test:
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # The client is newer than the server while production waits for its major upgrade.
+        postgres: ["18", "19"]
     services:
       postgres:
-        image: postgres:18-alpine
+        image: postgres:${{ matrix.postgres }}-alpine
         env:
           POSTGRES_PASSWORD: postgres
         ports:
@@ -35,7 +40,7 @@ jobs:
       run: |
         sudo apt-get install -y protobuf-compiler libprotobuf-dev postgresql-common
         sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
-        sudo apt-get install -y postgresql-client-18
+        sudo apt-get install -y postgresql-client-19
 
     - name: Toolchain info
       run: |
@@ -55,7 +60,7 @@ jobs:
         PG_TEST_USER: postgres
         PG_TEST_PASSWORD: postgres
       run: |
-        export PATH=/usr/lib/postgresql/18/bin:$PATH
+        export PATH=/usr/lib/postgresql/19/bin:$PATH
         # drive_smoke tests need real Google Drive credentials.
         cargo test --workspace --offline -- --include-ignored --skip drive_smoke
 
