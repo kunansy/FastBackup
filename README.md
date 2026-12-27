@@ -38,7 +38,7 @@ grpcurl -plaintext -import-path crates/backup-proto/proto -proto backup.proto \
 ## Configuration
 
 Environment variables, see [`env.example`](env.example).
-The image ships `postgresql-client-18`; its major version must not be lower than the server's.
+The image ships `postgresql-client-19`; its major version must not be lower than the server's.
 
 The server runs as uid/gid `10001`. Before deploying, make the mounted data folder
 writable for it:
@@ -66,7 +66,7 @@ Dependencies are vendored; after changing them run `cargo vendor` with
 cargo fmt --all --check
 cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace
-# Integration tests: PostgreSQL 18 server, its client binaries in PATH.
+# Integration tests: PostgreSQL 18 or 19 server, client 19 binaries in PATH.
 PG_TEST_HOST=localhost cargo test --workspace -- --include-ignored --skip drive_smoke
 # Also round-trip a real database (read-only for it; copies go to backup_test_* databases).
 PG_TEST_SOURCE_DB=tracker PG_TEST_HOST=localhost cargo test -p backup-pg --test roundtrip -- --ignored
